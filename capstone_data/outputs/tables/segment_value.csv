@@ -1,0 +1,5 @@
+segment,people,assumed_uplift_%,expected_extra_buyers,expected_extra_revenue_usd
+checkout_abandoner,1404,15.0,211.0,14890.0
+cart_abandoner,2076,6.0,125.0,8821.0
+browser,35920,0.3,108.0,7622.0
+viewer,9022,1.0,90.0,6351.0

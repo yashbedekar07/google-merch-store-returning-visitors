@@ -1,0 +1,5 @@
+,assumed_uplift_%,breakeven_uplift_%,headroom_pp,headroom_ratio
+checkout_abandoner,15.0,5.13,9.87,2.92
+cart_abandoner,6.0,0.54,5.46,11.14
+viewer,1.0,0.09,0.91,11.76
+Total (blended),3.4,0.73,2.68,4.68
