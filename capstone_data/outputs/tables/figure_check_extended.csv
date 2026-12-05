@@ -1,0 +1,23 @@
+figure,in_notebook,recalculated,matches
+"Never-bought-returner conversion, baseline (%)",2.82,2.82,True
+Never-bought-returner visits (count),93441.0,93441.0,True
+Never-bought-returner people (count),51061.0,51061.0,True
+"Check-in: never-bought returners, people",48422.0,48422.0,True
+Check-in: people reaching cart or later (cumulative),3480.0,3480.0,True
+"Nearly buyers (cart/checkout abandoners), people",3480.0,3480.0,True
+"Proposed target, option 2 (same relative lift, %)",3.28,3.28,True
+"Bottom-up quarterly spend, base scenario (USD)",3206.0,3206.0,True
+"ROI, base scenario (%)",368.1,368.1,True
+"ROI, low scenario (%)",134.1,134.1,True
+"Derived monthly budget, +20% contingency (USD)",1282.0,1282.0,True
+"Break-even uplift, blended total (%)",0.73,0.73,True
+Buyers with a known first purchase (clean-start cohort),3591.0,3591.0,True
+Share converting within 30 days,1.56,1.56,True
+"Buyers with $0 revenue, excluded from RFM monetary",353.0,353.0,True
+Browsers (people),35920.0,35920.0,True
+Viewers (people),9022.0,9022.0,True
+Cart abandoners (people),2076.0,2076.0,True
+Checkout abandoners (people),1404.0,1404.0,True
+December seasonal index vs Nov/Jan average,1.59,1.59,True
+"Experiment 1 baseline (organic 14-day recovery, %)",9.67,9.67,True
+"Decision-log entries, extended",17.0,17.0,True

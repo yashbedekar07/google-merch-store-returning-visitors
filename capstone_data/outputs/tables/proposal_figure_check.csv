@@ -1,0 +1,17 @@
+figure,in_proposal,recalculated,digits,matches
+Returning visits: share of visits (%),27.5,27.46,1,True
+Returning visits: share of revenue (%),66.4,66.41,1,True
+Purchases on a return visit (%),63.0,63.28,0,True
+Came back but never bought (%),93.0,92.95,0,True
+Came back but never bought (count),44023.0,44023.0,0,True
+Visitors with 2+ visits,47364.0,47364.0,0,True
+Returning-visit conversion (%),3.1,3.1,1,True
+"Conversion, December (%)",3.9,3.87,1,True
+"Conversion, January (%)",2.4,2.45,1,True
+Guardrail: AOV returning (USD),70.57,70.57,2,True
+Guardrail: new-visit conversion (%),0.68,0.68,2,True
+Extra purchase visits per quarter,490.0,494.46,-1,True
+December share of revenue (%),44.0,44.3,0,True
+Visits from the United States (%),44.0,43.9,0,True
+Unknown channel (% of visits),21.0,20.7,0,True
+Last-week purchases with $0 revenue,213.0,213.0,0,True
