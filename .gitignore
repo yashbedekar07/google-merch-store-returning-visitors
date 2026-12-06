@@ -2,3 +2,4 @@ capstone_data/*.csv
 capstone_data/outputs/cleaned_data/
 .ipynb_checkpoints/
 __pycache__/
+.claude/
