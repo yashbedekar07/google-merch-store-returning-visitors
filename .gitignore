@@ -1,5 +1,6 @@
 capstone_data/*.csv
 capstone_data/outputs/cleaned_data/
+capstone_data/outputs/tables/never_bought_returner_visits.csv
 .ipynb_checkpoints/
 __pycache__/
 .claude/
