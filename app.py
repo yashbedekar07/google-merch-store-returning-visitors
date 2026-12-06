@@ -12,7 +12,7 @@ OUT = "capstone_data/outputs/"
 TABLES = OUT + "tables/"
 FIG = OUT + "figures/"
 
-NAVY, ORANGE, BLUE, GREY = "#16243A", "#E07A2F", "#2F5F9A", "#B8C2CF"
+NAVY, ORANGE, BLUE, AQUA, GREY = "#16243A", "#F47230", "#257DE0", "#00B894", "#9AA7B7"
 
 st.set_page_config(
     page_title="Google Merchandise Store - Returning Visitors",
