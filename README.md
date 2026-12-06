@@ -53,8 +53,28 @@ Every number is computed in code and re-checked by automated figure checks on ea
 ├── capstone_data/outputs/
 │   ├── figures/                     # all charts (PNG)
 │   └── tables/                      # result tables, incl. report_numbers.csv
+├── app.py                           # dashboard entry point (streamlit run app.py)
+├── src/dashboard/                   # dashboard package: config, styles, data, charts, components
+│   └── tabs/                        # one module per dashboard tab
+├── tests/                           # unit tests for the dashboard's chart builders and data helpers
 ├── report/                          # final report (added at submission)
 └── slides/                          # presentation deck (added at submission)
+```
+
+## Dashboard
+
+A live Streamlit dashboard built on the notebook's aggregate output tables: **https://capstone-returning-visitors.streamlit.app/**
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+To run the dashboard's test suite:
+
+```bash
+pip install -r requirements-dev.txt
+pytest
 ```
 
 ## How to run
