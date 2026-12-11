@@ -27,9 +27,9 @@ def test_monthly_trend_chart_has_two_series():
 
 
 def test_target_options_chart_plots_the_given_values():
-    fig = build_target_options_chart("2.82", "4.4", "3.28")
+    fig = build_target_options_chart("2.82", "3.3", "3.28")
     assert isinstance(fig, go.Figure)
-    assert list(fig.data[0].y) == [2.82, 4.4, 3.28]
+    assert list(fig.data[0].y) == [2.82, 3.3, 3.28]
 
 
 def test_funnel_chart_highlights_only_the_biggest_drop():

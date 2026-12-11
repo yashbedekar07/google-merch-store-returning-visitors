@@ -36,3 +36,7 @@ def render() -> None:
         "<b>Checkout abandoners</b> are the smallest group (1,404 people) but the highest expected "
         "value per person -- and, as the budget tab shows, the riskiest to get wrong."
     )
+    finding(
+        "<b>Browsers</b> (grey) get no paid or email channel -- their expected extra revenue is "
+        "organic, not something this budget creates. It's shown for context, not as spend-driven value."
+    )

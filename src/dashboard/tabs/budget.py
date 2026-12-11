@@ -46,7 +46,7 @@ def render(report_numbers: pd.DataFrame) -> None:
         )
         st.write("")
         budget_display = budget.assign(segment=budget["segment"].astype(str))[
-            ["segment", "people", "monthly_budget_usd", "budget_share_%"]
+            ["segment", "people", "reachable_people", "monthly_budget_usd", "budget_share_%"]
         ]
         st.dataframe(budget_display, use_container_width=True, hide_index=True)
 
