@@ -24,3 +24,18 @@ def test_proposed_target_option_1_is_about_3_3_not_4_4():
     # (the original bug) inflated the lift three-fold and gave a 4.4% target.
     target = _report_value("Proposed 12-month target, option 1 - same extra volume (%)")
     assert 3.2 <= target <= 3.4, f"expected ~3.3%, got {target}"
+
+
+def test_monthly_targets_has_exactly_two_peak_months_matching_the_annual_average():
+    # Fix 2: the original "peak" in m check matched every month (substring match against
+    # "non-peak"), so all twelve were labelled peak. Only Nov and Dec should be peak, and
+    # the 12-month average of the split must reproduce the annual target exactly.
+    monthly = pd.read_csv(TABLES_DIR / "monthly_targets.csv")
+    peak_months = monthly.loc[monthly["type"].str.startswith("peak"), "month"]
+    assert set(peak_months) == {"Nov", "Dec"}, f"expected exactly Nov and Dec as peak, got {set(peak_months)}"
+
+    annual_target = _report_value("Proposed 12-month target, option 1 - same extra volume (%)")
+    assert abs(monthly["12mo_target_%"].mean() - annual_target) < 0.05, (
+        f"12-month average target ({monthly['12mo_target_%'].mean():.2f}%) should match "
+        f"the annual target ({annual_target}%)"
+    )
