@@ -1,5 +1,5 @@
-segment,people,assumed_uplift_%,expected_extra_buyers,expected_extra_revenue_usd,quarterly_cost_usd,monthly_budget_usd,budget_share_%
-checkout_abandoner,1404,15.0,211.0,14890.0,2541.24,1016.0,79.3
-cart_abandoner,2076,6.0,125.0,8821.0,394.44,158.0,12.3
-browser,35920,0.3,108.0,7622.0,0.0,0.0,0.0
-viewer,9022,1.0,90.0,6351.0,270.66,108.0,8.4
+segment,people,reachable_people,quarterly_cost_usd,expected_extra_buyers,expected_extra_revenue_usd,monthly_budget_usd,budget_share_%
+browser,35920,0,0.0,0.0,0.0,0.0,0.0
+viewer,9022,1353,40.59,13.5,953.0,16.0,2.6
+cart_abandoner,2076,1194,226.86,71.6,5053.0,91.0,14.8
+checkout_abandoner,1404,702,1270.62,105.3,7431.0,508.0,82.6
