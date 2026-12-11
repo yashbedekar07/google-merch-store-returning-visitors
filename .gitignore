@@ -6,3 +6,4 @@ archive/
 .ipynb_checkpoints/
 __pycache__/
 .claude/
+CHANGES_analyst_review.md
