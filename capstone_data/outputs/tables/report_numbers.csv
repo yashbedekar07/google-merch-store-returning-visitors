@@ -3,7 +3,7 @@ figure,value,source_table,section
 Never-bought-returner visits (count),93441,sessions.csv,A
 Never-bought-returner people (count),51061,sessions.csv,A
 Per-person: convert on a return visit (%),5.17,sessions.csv,A
-"Proposed 12-month target, option 1 - same extra volume (%)",4.4,sessions.csv (derived),A
+"Proposed 12-month target, option 1 - same extra volume (%)",3.3,sessions.csv (derived),A
 "Proposed 12-month target, option 2 - same relative lift (%)",3.28,sessions.csv (derived),A
 "Check-in: never-bought returners, people",48422,sessions.csv + customers.csv,B
 Check-in: biggest funnel drop,Viewed a product -> Added to cart (-18.6 pts),sessions.csv,B
@@ -12,17 +12,21 @@ Check-in: people reaching cart or later (cumulative),3480,sessions.csv + custome
 Buyers in the clean-start cohort with a known first purchase,3591,sessions.csv,C
 Share converting within 30 days (fairly censored),1.56,sessions.csv,C
 Best/worst weekday for returning-visit conversion,Friday / Sunday,sessions.csv,C
+"Weekday x conversion chi-square test, excl. Black Friday (p-value)",5.93e-08,sessions.csv (derived),C
 "Buyers with $0 recorded revenue, excluded from RFM monetary",353,customers.csv,D
 K-means k chosen,4,customers.csv (derived),D
 Browsers / viewers / cart abandoners / checkout abandoners (people),35920 / 9022 / 2076 / 1404,sessions.csv + customers.csv,D
 Segment chosen to target first,checkout_abandoner,derived (Section D.3 assumptions),D
 "Unknown-channel share, never-bought-returner visits (%)",27.5,sessions.csv,E
-"Monthly budget, derived bottom-up + 20% contingency (USD)",1282.0,derived (Section E.2),E
-"Bottom-up quarterly spend, base scenario (USD)",3206.0,derived (Section E.3),E
-"ROI, low / base / high scenarios (%)",134 / 368 / 602,derived (Section E.3),E
-"Break-even uplift, blended total (%)",0.73,derived (Section E.4),E
-"Break-even uplift, riskiest segment by headroom ratio","checkout_abandoner (2.9x headroom, 79% of budget)",derived (Section E.4),E
-December seasonal index vs Nov/Jan average,1.59,sessions.csv,F
+"Monthly budget, derived bottom-up + 20% contingency (USD)",615.0,derived (Section E.2),E
+"Bottom-up quarterly spend, base scenario (USD)",1538.0,derived (Section E.3),E
+"ROI, pessimistic / low / base / high scenarios (%)",46 / 118 / 337 / 555,derived (Section E.3),E
+"Break-even uplift, blended total (%)",1.34,derived (Section E.4),E
+"Break-even uplift, riskiest segment by headroom ratio","checkout_abandoner (2.9x headroom, 83% of budget)",derived (Section E.4),E
+"Conversion seasonal index, Nov+Dec avg vs Jan",1.41,sessions.csv,F
 Experiment 1 baseline: organic 14-day recovery (%),9.67,sessions.csv,F
 Experiment 1: required n per arm,1724,"sessions.csv (derived, statsmodels)",F
-"Decision-log entries, extended",17,decision log (derived),H
+"Experiment 1: required n per arm, margin test vs break-even",318,"sessions.csv (derived, statsmodels)",F
+Experiment 4 (cold reactivation) baseline: organic 14-day recovery (%),0.0,sessions.csv (derived),F
+"Experiment 2 / 3 estimated duration, reach-adjusted (months)",54 / 20,"sessions.csv (derived, statsmodels)",F
+"Decision-log entries, extended",19,decision log (derived),H

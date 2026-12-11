@@ -1,13 +1,13 @@
 month,type,baseline_%,12mo_target_%
-Month 1 (non-peak),peak (like Dec),4.5,7.01
-Month 2 (non-peak),peak (like Dec),4.5,7.01
-"Month 3 (peak, like Dec)",peak (like Dec),4.5,7.01
-Month 4 (non-peak),peak (like Dec),4.5,7.01
-Month 5 (non-peak),peak (like Dec),4.5,7.01
-Month 6 (non-peak),peak (like Dec),4.5,7.01
-Month 7 (non-peak),peak (like Dec),4.5,7.01
-Month 8 (non-peak),peak (like Dec),4.5,7.01
-"Month 9 (peak, like Dec)",peak (like Dec),4.5,7.01
-Month 10 (non-peak),peak (like Dec),4.5,7.01
-Month 11 (non-peak),peak (like Dec),4.5,7.01
-Month 12 (non-peak),peak (like Dec),4.5,7.01
+Jan,non-peak,2.64,3.09
+Feb,non-peak,2.64,3.09
+Mar,non-peak,2.64,3.09
+Apr,non-peak,2.64,3.09
+May,non-peak,2.64,3.09
+Jun,non-peak,2.64,3.09
+Jul,non-peak,2.64,3.09
+Aug,non-peak,2.64,3.09
+Sep,non-peak,2.64,3.09
+Oct,non-peak,2.64,3.09
+Nov,peak (Nov/Dec),3.73,4.35
+Dec,peak (Nov/Dec),3.73,4.35
