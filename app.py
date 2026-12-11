@@ -45,8 +45,8 @@ kpi_card(
 )
 kpi_card(
     k2, "12-month target",
-    metric_from_report(report_numbers, "Proposed 12-month target, option 2 - same relative lift (%)", "{:.2f}%"),
-    "same relative lift as the original plan", accent=BLUE,
+    metric_from_report(report_numbers, "Proposed 12-month target, option 1 - same extra volume (%)", "{:.2f}%"),
+    "both targeting methods now agree closely; recommended as the single target", accent=BLUE,
 )
 kpi_card(
     k3, "Never-bought returners reached",
