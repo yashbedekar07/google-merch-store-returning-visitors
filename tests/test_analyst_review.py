@@ -39,3 +39,14 @@ def test_monthly_targets_has_exactly_two_peak_months_matching_the_annual_average
         f"12-month average target ({monthly['12mo_target_%'].mean():.2f}%) should match "
         f"the annual target ({annual_target}%)"
     )
+
+
+def test_budget_is_sized_to_reachable_people_not_the_full_segment():
+    # Fix 3: cost (and expected uplift) is only incurred for people we can actually reach
+    # (ad_consent_rate / email_known_rate), so reachable_people must be <= people for every
+    # segment, and strictly less for every segment that has a paid or email channel.
+    budget = pd.read_csv(TABLES_DIR / "budget_plan.csv")
+    assert (budget["reachable_people"] <= budget["people"]).all()
+    paid = budget[budget["quarterly_cost_usd"] > 0]
+    assert not paid.empty
+    assert (paid["reachable_people"] < paid["people"]).all()
