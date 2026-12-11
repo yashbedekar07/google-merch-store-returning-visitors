@@ -1,6 +1,9 @@
 capstone_data/*.csv
 capstone_data/outputs/cleaned_data/
 capstone_data/outputs/tables/never_bought_returner_visits.csv
+course_docs/
+archive/
 .ipynb_checkpoints/
 __pycache__/
 .claude/
+CHANGES_analyst_review.md

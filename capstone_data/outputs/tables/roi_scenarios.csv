@@ -1,4 +1,5 @@
 ,extra_buyers_per_quarter,extra_revenue_usd,gross_profit_usd,quarterly_spend_usd,ROI_%
-low (50% of assumed uplift),212.7,15010.0,7505.0,3206.0,134.1
-base (assumed uplift),425.4,30019.0,15010.0,3206.0,368.1
-high (150% of assumed uplift),638.1,45029.0,22514.0,3206.0,602.2
+pessimistic (assumed uplift / 3),63.5,4480.0,2240.0,1538.0,45.7
+low (50% of assumed uplift),95.2,6721.0,3360.0,1538.0,118.5
+base (assumed uplift),190.5,13441.0,6721.0,1538.0,337.0
+high (150% of assumed uplift),285.7,20162.0,10081.0,1538.0,555.4

@@ -26,15 +26,15 @@ This project analyses who these never-bought returners are, where they drop out 
 | 🎯 **Focus metric** | Never-bought returning visits convert at **2.82%**, below the 3.1% for all returning visits, so we track this group separately |
 | 🔻 **Biggest leak** | Of **48,422** never-bought returners, 25.8% view a product but only 7.2% add to cart. **View → cart is the largest drop** |
 | 🔥 **Warmest segment** | **3,480 "nearly buyers"** added to cart or started checkout on a return visit, then left (median: 3 return visits) |
-| 💰 **Budget** | Built bottom-up from stated cost assumptions: **~$1,282/month**, 79% to checkout abandoners |
+| 💰 **Budget** | Built bottom-up from reach-adjusted cost assumptions (only ~50-58% of each segment is reachable by consent/opt-in): **~$615/month**, 82.6% to checkout abandoners |
 | ⚖️ **Main risk** | Checkout abandoners break even at a **5.13%** recovery rate vs **15%** assumed, the smallest safety margin (2.9×) |
-| 🧪 **First test** | Retarget half of the cart and checkout abandoners and hold back the other half as a control: **1,724 people per arm**, ~3 months |
+| 🧪 **First test** | Retarget half of the cart and checkout abandoners and hold back the other half as a control: **1,724 people per arm** (~5.5 months) for the standard MDE test, or **318 people per arm** (~1 month) testing directly against break-even |
 
 ![Funnel of never-bought returners](capstone_data/outputs/figures/fig_checkin_funnel.png)
 
 ## What's in the analysis
 
-1. **Data quality and cleaning:** a decision log covering 17 data issues (unknown channels, $0-revenue purchases, a tracking gap in late January, scrambled device data)
+1. **Data quality and cleaning:** a decision log covering 19 data issues (unknown channels, $0-revenue purchases, a tracking gap in late January, scrambled device data)
 2. **North-star metric:** conversion of never-bought returning visits, with seasonality-adjusted monthly targets
 3. **Funnel deep dive:** a cumulative funnel counted in **people across visits**, not single sessions
 4. **Time to purchase:** days and visits to the first purchase, plus conversion by weekday
