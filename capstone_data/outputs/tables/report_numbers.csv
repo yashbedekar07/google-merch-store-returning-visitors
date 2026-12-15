@@ -29,4 +29,4 @@ Experiment 1: required n per arm,1724,"sessions.csv (derived, statsmodels)",F
 "Experiment 1: required n per arm, margin test vs break-even",318,"sessions.csv (derived, statsmodels)",F
 Experiment 4 (cold reactivation) baseline: organic 14-day recovery (%),0.0,sessions.csv (derived),F
 "Experiment 2 / 3 estimated duration, reach-adjusted (months)",54 / 20,"sessions.csv (derived, statsmodels)",F
-"Decision-log entries, extended",19,decision log (derived),H
+"Decision-log entries, extended",20,decision log (derived),H
