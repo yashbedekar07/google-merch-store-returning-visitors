@@ -1,8 +1,8 @@
 figure,in_notebook,recalculated,matches
 "Never-bought-returner conversion, baseline (%)",2.82,2.82,True
 Never-bought-returner visits (count),93441.0,93441.0,True
-Never-bought-returner people (count),51061.0,51061.0,True
-"Check-in: never-bought returners, people",48422.0,48422.0,True
+"Never-bought-returner VISIT population, people [NBR_VISIT_PEOPLE]",51061.0,51061.0,True
+Check-in: lifetime never-buyers w/ a return visit [CHECKIN_PEOPLE],48422.0,48422.0,True
 Check-in: people reaching cart or later (cumulative),3480.0,3480.0,True
 "Nearly buyers (cart/checkout abandoners), people",3480.0,3480.0,True
 "Proposed target, option 1 (same extra volume, %)",3.3,3.3,True
@@ -23,4 +23,4 @@ Checkout abandoners (people),1404.0,1404.0,True
 "Ad-consent reach rate, team assumption (%)",50.0,50.0,True
 "Email-known reach rate, team assumption (%)",15.0,15.0,True
 "Experiment 1 baseline (organic 14-day recovery, %)",9.67,9.67,True
-"Decision-log entries, extended",20.0,20.0,True
+"Decision-log entries, extended",21.0,21.0,True

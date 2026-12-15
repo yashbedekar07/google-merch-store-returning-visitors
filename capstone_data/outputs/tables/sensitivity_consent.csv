@@ -1,0 +1,4 @@
+scenario,reached_people,monthly_budget_usd,expected_extra_buyers_per_quarter,breakeven_uplift_blended_%
+25% ad consent,2457.0,328.0,111.4,0.94
+50% ad consent (base case),3249.0,615.0,190.5,1.34
+75% ad consent,4041.0,903.0,269.6,1.58
