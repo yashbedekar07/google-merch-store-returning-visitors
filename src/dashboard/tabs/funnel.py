@@ -25,9 +25,12 @@ def render(report_numbers: pd.DataFrame) -> None:
     fig = build_funnel_chart(funnel, biggest_drop_label)
     st.plotly_chart(fig, use_container_width=True, config=CHART_CONFIG)
 
-    col1, col2 = st.columns([2, 1])
+    cart_or_later = funnel.loc[funnel["step"] == "Added to cart", "people"].iloc[0]
+    col1, col2 = st.columns(2)
     with col1:
-        st.dataframe(funnel, use_container_width=True, hide_index=True)
-    with col2:
         finding(f"<b>Biggest drop-off:</b><br>{biggest_drop}")
-        finding("<b>3,480 people</b> reached cart or checkout and left -- the warmest group in the funnel.")
+    with col2:
+        finding(
+            f"<b>{cart_or_later:,} people</b> reached cart or checkout and left -- "
+            "the warmest group in the funnel."
+        )

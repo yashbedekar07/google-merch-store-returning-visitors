@@ -9,23 +9,28 @@ per-tab modules in src/dashboard/tabs/ focused on layout, not chart plumbing.
 import pandas as pd
 import plotly.graph_objects as go
 
-from .config import AQUA, BLUE, GREY, INK, ORANGE, SEGMENT_COLORS
+from .config import AQUA, BLUE, GREY, INK, ORANGE, SEGMENT_COLORS, SEGMENT_LABELS
 
 
-def plotly_theme(fig: go.Figure, height: int = 380) -> go.Figure:
-    """Apply the dashboard's consistent fonts, colors, and chrome to a figure."""
+def plotly_theme(fig: go.Figure, height: int = 380, legend: bool = False) -> go.Figure:
+    """Apply the dashboard's consistent fonts, colors, and chrome to a figure.
+
+    The legend (when a chart has one) sits below the plot, not above it --
+    stacking it above the plot area collided with longer chart titles.
+    """
     fig.update_layout(
         template="plotly_white",
         font=dict(family="Inter, sans-serif", color=INK, size=13),
-        margin=dict(l=10, r=10, t=50, b=10),
+        title=dict(font=dict(size=15)),
+        margin=dict(l=10, r=30, t=50, b=60 if legend else 10),
         height=height,
         plot_bgcolor="white",
         paper_bgcolor="white",
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, font=dict(size=12)),
+        legend=dict(orientation="h", yanchor="top", y=-0.18, xanchor="left", x=0, font=dict(size=12)),
         hoverlabel=dict(bgcolor="white", font_size=13, font_family="Inter"),
     )
-    fig.update_xaxes(showgrid=False, linecolor="#D7DBE0")
-    fig.update_yaxes(showgrid=True, gridcolor="#EEF0F3", zeroline=False)
+    fig.update_xaxes(showgrid=False, linecolor="#D7DBE0", automargin=True)
+    fig.update_yaxes(showgrid=True, gridcolor="#EEF0F3", zeroline=False, automargin=True)
     return fig
 
 
@@ -41,31 +46,35 @@ def build_monthly_trend_chart(months: list, all_returning: list, never_bought: l
         marker_color=ORANGE, text=[f"{v:.2f}%" for v in never_bought], textposition="outside",
     )
     fig.update_layout(
-        title="Never-bought returners convert lower than 'all returning visits'",
+        title="Never-bought returners vs. all returning visits",
         barmode="group", yaxis_title="Conversion rate",
     )
     fig.update_yaxes(ticksuffix="%", range=[0, 5])
-    return plotly_theme(fig)
+    return plotly_theme(fig, legend=True)
 
 
 def build_target_options_chart(baseline: str, opt1: str, opt2: str) -> go.Figure:
     """Overview tab: the two honest 12-month targets derived from the fixed baseline."""
     fig = go.Figure(go.Bar(
-        x=["Baseline", "Option 1\n(same volume)", "Option 2\n(same lift)"],
+        x=["Baseline", "Option 1", "Option 2"],
         y=[float(baseline), float(opt1), float(opt2)],
         marker_color=[GREY, BLUE, ORANGE],
         text=[f"{v}%" for v in [baseline, opt1, opt2]], textposition="outside",
+        customdata=["current rate", "same extra volume", "same relative lift"],
+        hovertemplate="%{x} (%{customdata})<br>%{y}%<extra></extra>",
     ))
     fig.update_layout(title="Two honest 12-month targets", yaxis_title="Conversion rate")
     fig.update_yaxes(ticksuffix="%", range=[0, 5.5])
+    fig.update_xaxes(tickangle=0)
     return plotly_theme(fig)
 
 
 def build_funnel_chart(funnel: pd.DataFrame, biggest_drop_label: str, height: int = 420) -> go.Figure:
     """Check-in funnel tab: cumulative people-counted funnel, biggest drop highlighted."""
     colors = [ORANGE if step == biggest_drop_label else BLUE for step in funnel["step"]]
+    step_labels = [s.replace(" (+shipping)", "<br>(+shipping)") for s in funnel["step"]]
     fig = go.Figure(go.Bar(
-        x=funnel["step"], y=funnel["people_%"],
+        x=step_labels, y=funnel["people_%"],
         marker_color=colors,
         customdata=funnel[["people"]],
         text=[f"{p:,}<br>{pct:.1f}%" for p, pct in zip(funnel["people"], funnel["people_%"])],
@@ -77,6 +86,7 @@ def build_funnel_chart(funnel: pd.DataFrame, biggest_drop_label: str, height: in
         yaxis_title="% of never-bought returners",
     )
     fig.update_yaxes(ticksuffix="%", range=[0, funnel["people_%"].max() * 1.35])
+    fig.update_xaxes(tickangle=0)
     return plotly_theme(fig, height=height)
 
 
@@ -102,22 +112,24 @@ def build_rfm_treemap(rfm: pd.DataFrame, height: int = 340) -> go.Figure:
 def build_segment_value_chart(seg: pd.DataFrame, height: int = 340) -> go.Figure:
     """Segments tab: expected extra revenue by funnel-depth segment."""
     colors = [SEGMENT_COLORS[s] for s in seg["segment"]]
+    labels = [SEGMENT_LABELS[s] for s in seg["segment"]]
     fig = go.Figure(go.Bar(
-        x=seg["segment"].astype(str), y=seg["expected_extra_revenue_usd"],
+        x=labels, y=seg["expected_extra_revenue_usd"],
         marker_color=colors,
         customdata=seg[["people"]],
         text=[f"${v:,.0f}" for v in seg["expected_extra_revenue_usd"]], textposition="outside",
         hovertemplate="%{x}<br>$%{y:,.0f} expected extra revenue<br>%{customdata[0]:,} people<extra></extra>",
     ))
-    fig.update_layout(title="Expected extra revenue by segment (assumed uplift x AOV)", yaxis_title="USD")
+    fig.update_layout(title="Expected extra revenue by segment", yaxis_title="USD")
     return plotly_theme(fig, height=height)
 
 
 def build_budget_chart(budget: pd.DataFrame, height: int = 360) -> go.Figure:
     """Channels & budget tab: monthly budget allocation by segment."""
     colors = [SEGMENT_COLORS[s] for s in budget["segment"]]
+    labels = [SEGMENT_LABELS[s] for s in budget["segment"]]
     fig = go.Figure(go.Bar(
-        x=budget["segment"].astype(str), y=budget["monthly_budget_usd"],
+        x=labels, y=budget["monthly_budget_usd"],
         marker_color=colors,
         customdata=budget[["budget_share_%"]],
         text=[f"${v:,.0f}" for v in budget["monthly_budget_usd"]], textposition="outside",

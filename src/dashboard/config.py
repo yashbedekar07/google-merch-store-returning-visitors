@@ -13,11 +13,17 @@ DATA_DIR = ROOT_DIR / "capstone_data" / "outputs"
 TABLES_DIR = DATA_DIR / "tables"
 FIGURES_DIR = DATA_DIR / "figures"
 
-# Colorblind-safe palette (validated with the project's dataviz palette checker).
+# Colorblind-safe palette, validated with the project's dataviz palette checker
+# (node scripts/validate_palette.js "<hex,hex,...>" --mode light). GREY is kept
+# for baseline-vs-highlight charts (e.g. "old metric" vs "fixed metric"), where
+# it's paired with only one or two saturated colors. It is NOT used in the
+# four-color segment set below: next to AQUA it fails the validator's CVD and
+# normal-vision separation checks, so AMBER takes that slot instead.
 NAVY = "#16243A"
 ORANGE = "#F47230"
 BLUE = "#257DE0"
 AQUA = "#00B894"
+AMBER = "#F2A600"
 GREY = "#9AA7B7"
 INK = "#191919"
 INK_MUTED = "#666666"
@@ -29,7 +35,13 @@ SEGMENT_COLORS = {
     "checkout_abandoner": ORANGE,
     "cart_abandoner": BLUE,
     "viewer": AQUA,
-    "browser": GREY,
+    "browser": AMBER,
+}
+SEGMENT_LABELS = {
+    "checkout_abandoner": "Checkout abandoners",
+    "cart_abandoner": "Cart abandoners",
+    "viewer": "Viewers",
+    "browser": "Browsers",
 }
 
 PAGE_CONFIG = {

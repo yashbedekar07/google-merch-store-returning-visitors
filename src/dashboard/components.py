@@ -10,7 +10,7 @@ def kpi_card(col, label: str, value: str, sub: str = "", accent: str = BLUE) -> 
     with col:
         st.markdown(
             f"""<div class="kpi" style="--accent:{accent}">
-                   <div class="label">{label}</div>
+                   <div class="label"><span class="dot"></span>{label}</div>
                    <div class="value">{value}</div>
                    <div class="sub">{sub}</div>
                </div>""",

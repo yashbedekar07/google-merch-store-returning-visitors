@@ -24,9 +24,9 @@ report_numbers = load_report_numbers()
 st.markdown(
     """
     <div class="hero">
+        <div class="eyebrow">Marketing Analytics Capstone &middot; Section 90, Team 2</div>
         <h1>Turning Returning Visitors into Buyers</h1>
-        <p>Marketing Analytics capstone &middot; Section 90, Team 2 &middot; Google Merchandise Store
-        (GA4 sample dataset, Nov 2020 - Jan 2021)</p>
+        <p>Google Merchandise Store &middot; GA4 sample dataset, Nov 2020 - Jan 2021</p>
         <div class="chips">
             <span class="chip">Python</span><span class="chip">pandas</span>
             <span class="chip">scikit-learn</span><span class="chip">statsmodels</span>
@@ -59,8 +59,8 @@ kpi_card(
 )
 kpi_card(
     k4, "Reached cart or later",
-    metric_from_report(report_numbers, "Nearly buyers (cart or checkout abandoners), people", "{:,.0f} people"),
-    "cumulative, the highest-value target group", accent=NAVY,
+    metric_from_report(report_numbers, "Nearly buyers (cart or checkout abandoners), people", "{:,.0f}"),
+    "people, cumulative -- the highest-value target group", accent=NAVY,
 )
 
 st.write("")
