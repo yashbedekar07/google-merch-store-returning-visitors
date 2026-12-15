@@ -7,3 +7,5 @@ archive/
 __pycache__/
 .claude/
 CHANGES_analyst_review.md
+report/Capstone_Report_Team2_Draft.docx
+report/*.pdf
