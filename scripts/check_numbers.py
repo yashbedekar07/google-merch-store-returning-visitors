@@ -70,6 +70,12 @@ STALE_VALUES = [
     "20.5 months",
     "19 entries",       # superseded decision-log counts
     "20 entries",
+    "19 issues", "20 issues",
+    "19 data issues", "20 data issues",
+    "17 issues", "17 entries", "17 data issues",   # even older decision-log counts
+    "211 extra buyers", "$14,890",                 # pre-reach-adjustment checkout-abandoner value
+    "about 150 extra", "$10,500",                  # pre-reach-adjustment quarterly purchases/revenue
+    "0.73%",                                       # pre-reach-adjustment blended break-even uplift
 ]
 
 
@@ -160,7 +166,23 @@ def main():
             if stale in text:
                 mismatches.append(f"[{path.relative_to(ROOT)}] stale value still present: {stale!r}")
 
-    # 3. README and dashboard, where they state a number, must not contradict the tables.
+    # 3. Every metric_from_report(...) label the dashboard calls must exist in
+    #    report_numbers.csv -- a renamed or removed row should fail here, not silently
+    #    render "n/a" in the running app.
+    rn_labels = set(pd.read_csv(TABLES / "report_numbers.csv").iloc[:, 0])
+    label_pattern = re.compile(r'metric_from_report\(\s*report_numbers,\s*"((?:[^"\\]|\\.)*)"')
+    dashboard_files = [ROOT / "app.py", *sorted((ROOT / "src" / "dashboard").rglob("*.py"))]
+    for path in dashboard_files:
+        if not path.exists():
+            continue
+        src = path.read_text(encoding="utf-8")
+        for m in label_pattern.finditer(src):
+            label = m.group(1)
+            if label not in rn_labels:
+                mismatches.append(f"[{path.relative_to(ROOT)}] metric_from_report label not found in "
+                                   f"report_numbers.csv: {label!r}")
+
+    # 4. README and dashboard, where they state a number, must not contradict the tables.
     #    (Spot checks on the figures most likely to be hand-typed rather than read live.)
     readme = ROOT / "README.md"
     if readme in texts:

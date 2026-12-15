@@ -50,12 +50,16 @@ kpi_card(
 )
 kpi_card(
     k3, "Never-bought returners reached",
-    metric_from_report(report_numbers, "Check-in: never-bought returners, people", "{:,.0f}"),
+    metric_from_report(
+        report_numbers,
+        "Check-in: lifetime never-buyers with a return visit, people [CHECKIN_PEOPLE] (count)",
+        "{:,.0f}",
+    ),
     "counted in people, Session 11 check-in", accent=AQUA,
 )
 kpi_card(
     k4, "Reached cart or later",
-    "3,480 people",
+    metric_from_report(report_numbers, "Nearly buyers (cart or checkout abandoners), people", "{:,.0f} people"),
     "cumulative, the highest-value target group", accent=NAVY,
 )
 
