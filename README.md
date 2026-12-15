@@ -34,7 +34,7 @@ This project analyses who these never-bought returners are, where they drop out 
 
 ## What's in the analysis
 
-1. **Data quality and cleaning:** a decision log covering 19 data issues (unknown channels, $0-revenue purchases, a tracking gap in late January, scrambled device data)
+1. **Data quality and cleaning:** a decision log covering 21 data issues (unknown channels, $0-revenue purchases, a tracking gap in late January, scrambled device data)
 2. **North-star metric:** conversion of never-bought returning visits, with seasonality-adjusted monthly targets
 3. **Funnel deep dive:** a cumulative funnel counted in **people across visits**, not single sessions
 4. **Time to purchase:** days and visits to the first purchase, plus conversion by weekday
@@ -43,7 +43,7 @@ This project analyses who these never-bought returners are, where they drop out 
 7. **Experiments:** 3–5 A/B tests, each with a hypothesis, control group, owner and statsmodels sample-size calculation
 8. **Data protection:** GDPR and TDDDG consent requirements for each planned action
 
-Every number is computed in code and re-checked by automated figure checks on each run.
+Every number is computed in code, re-checked by automated figure checks on each run, and cross-checked against the report and dashboard by `scripts/check_numbers.py`.
 
 ## Repository structure
 
@@ -57,8 +57,8 @@ Every number is computed in code and re-checked by automated figure checks on ea
 ├── src/dashboard/                   # dashboard package: config, styles, data, charts, components
 │   └── tabs/                        # one module per dashboard tab
 ├── tests/                           # unit tests for the dashboard's chart builders and data helpers
-├── report/                          # final report (added at submission)
-└── slides/                          # presentation deck (added at submission)
+├── scripts/check_numbers.py         # consistency check: every key figure vs. the output tables
+└── report/                          # final report and slide deck (local only, not committed)
 ```
 
 ## Dashboard

@@ -1,11 +1,11 @@
 figure,value,source_table,section
 "Never-bought-returner conversion, baseline (%)",2.82,sessions.csv,A
 Never-bought-returner visits (count),93441,sessions.csv,A
-Never-bought-returner people (count),51061,sessions.csv,A
+"Never-bought-returner VISIT population, people [NBR_VISIT_PEOPLE] (count)",51061,sessions.csv,A
 Per-person: convert on a return visit (%),5.17,sessions.csv,A
 "Proposed 12-month target, option 1 - same extra volume (%)",3.3,sessions.csv (derived),A
 "Proposed 12-month target, option 2 - same relative lift (%)",3.28,sessions.csv (derived),A
-"Check-in: never-bought returners, people",48422,sessions.csv + customers.csv,B
+"Check-in: lifetime never-buyers with a return visit, people [CHECKIN_PEOPLE] (count)",48422,sessions.csv + customers.csv,B
 Check-in: biggest funnel drop,Viewed a product -> Added to cart (-18.6 pts),sessions.csv,B
 Check-in: people reaching cart or later (cumulative),3480,sessions.csv + customers.csv,B
 "Nearly buyers (cart or checkout abandoners), people",3480,sessions.csv + customers.csv,B
@@ -20,6 +20,8 @@ Segment chosen to target first,checkout_abandoner,derived (Section D.3 assumptio
 "Unknown-channel share, never-bought-returner visits (%)",27.5,sessions.csv,E
 "Monthly budget, derived bottom-up + 20% contingency (USD)",615.0,derived (Section E.2),E
 "Bottom-up quarterly spend, base scenario (USD)",1538.0,derived (Section E.3),E
+"Expected extra buyers per quarter, base scenario",190.5,derived (Section E.3),E
+"Expected extra revenue per quarter, base scenario (USD)",13441.0,derived (Section E.3),E
 "ROI, pessimistic / low / base / high scenarios (%)",46 / 118 / 337 / 555,derived (Section E.3),E
 "Break-even uplift, blended total (%)",1.34,derived (Section E.4),E
 "Break-even uplift, riskiest segment by headroom ratio","checkout_abandoner (2.9x headroom, 83% of budget)",derived (Section E.4),E
@@ -28,5 +30,5 @@ Experiment 1 baseline: organic 14-day recovery (%),9.67,sessions.csv,F
 Experiment 1: required n per arm,1724,"sessions.csv (derived, statsmodels)",F
 "Experiment 1: required n per arm, margin test vs break-even",318,"sessions.csv (derived, statsmodels)",F
 Experiment 4 (cold reactivation) baseline: organic 14-day recovery (%),0.0,sessions.csv (derived),F
-"Experiment 2 / 3 estimated duration, reach-adjusted (months)",54 / 20,"sessions.csv (derived, statsmodels)",F
-"Decision-log entries, extended",19,decision log (derived),H
+"Experiment 2 / 3 estimated duration, reach-adjusted (months)",12 / 8,"sessions.csv (derived, statsmodels)",F
+"Decision-log entries, extended",21,decision log (derived),H

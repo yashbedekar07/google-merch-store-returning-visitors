@@ -12,13 +12,12 @@ CHART_CONFIG = {"displayModeBar": False}
 
 def render() -> None:
     section_header("Time-to-purchase and weekday patterns")
-    col1, col2 = st.columns(2)
-    with col1:
-        wk = load_table("weekday_conversion.csv")
-        fig = build_weekday_chart(wk)
-        st.plotly_chart(fig, use_container_width=True, config=CHART_CONFIG)
-    with col2:
-        st.image(str(FIGURES_DIR / "fig_time_to_purchase.png"), use_container_width=True)
+    wk = load_table("weekday_conversion.csv")
+    fig = build_weekday_chart(wk)
+    st.plotly_chart(fig, use_container_width=True, config=CHART_CONFIG)
+
+    st.markdown("**Days and visits from first visit to first purchase**")
+    st.image(str(FIGURES_DIR / "fig_time_to_purchase.png"), use_container_width=True)
 
     st.markdown(
         '<div class="section-title" style="margin-top:1rem;">Test-and-learn roadmap</div>',

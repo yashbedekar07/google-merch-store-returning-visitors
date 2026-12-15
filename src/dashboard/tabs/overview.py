@@ -35,6 +35,7 @@ def render(report_numbers: pd.DataFrame) -> None:
         opt2 = metric_from_report(report_numbers, "Proposed 12-month target, option 2 - same relative lift (%)")
         fig2 = build_target_options_chart(baseline, opt1, opt2)
         st.plotly_chart(fig2, use_container_width=True, config=CHART_CONFIG)
+        st.caption("Option 1: same extra volume as the north star. Option 2: same relative lift.")
 
     finding(
         "<b>What this means:</b> the never-bought-returner rate (2.82%) is lower than the old "
